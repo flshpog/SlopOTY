@@ -1,0 +1,493 @@
+/* Every rule is behind html.soty-on, so switching the extension off restores the stock site.
+
+   Working with DontInfluenceMe: it hides elements with visibility:hidden and display:none.
+   Never set `visibility`, or `display` with !important, on anything in this file. */
+
+@font-face {
+  font-family: "Soty Inter";
+  src: url("chrome-extension://__MSG_@@extension_id__/fonts/inter-latin-ext.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+  /* Open Sans' line box, so swapping the font doesn't shift the page. */
+  ascent-override: 106.9%;
+  descent-override: 29.3%;
+  line-gap-override: 0%;
+  unicode-range: U+0100-02BA, U+1E00-1E9F, U+1EF2-1EFF, U+20A0-20AB, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Soty Inter";
+  src: url("chrome-extension://__MSG_@@extension_id__/fonts/inter-latin.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+  /* Open Sans' line box, so swapping the font doesn't shift the page. */
+  ascent-override: 106.9%;
+  descent-override: 29.3%;
+  line-gap-override: 0%;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212;
+}
+
+html.soty-on {
+  --soty-font: "Soty Inter", -apple-system, "Segoe UI", system-ui, sans-serif;
+  --soty-red: #d60017;
+}
+html.soty-light {
+  --soty-bg: #fff;
+  --soty-panel: rgb(242 242 245 / .8);
+  --soty-text: #1d1d1f;
+  --soty-muted: #66666b;
+  --soty-line: rgb(0 0 0 / .1);
+  --soty-hover: rgb(0 0 0 / .045);
+  --soty-raised: #fff;
+  --soty-surface: #f5f5f7;
+  --soty-glass: rgb(255 255 255 / .5);
+  --soty-rim: inset 0 0 0 .5px rgb(255 255 255 / .6), inset 1px 1px 1px -.5px #fff, inset -1px -1px 1px -.5px rgb(255 255 255 / .8), 0 0 0 .5px rgb(0 0 0 / .1);
+  --soty-fill: rgb(0 0 0 / .06);
+  --soty-nav: rgb(255 255 255 / .8);
+  --soty-veil: .72;
+}
+html.soty-dark {
+  --soty-bg: #1c1c1e;
+  --soty-panel: rgb(20 20 21 / .62);
+  --soty-text: #f5f5f7;
+  --soty-muted: #a1a1a6;
+  --soty-line: rgb(255 255 255 / .1);
+  --soty-hover: rgb(255 255 255 / .06);
+  --soty-raised: #2c2c2e;
+  --soty-surface: #262628;
+  --soty-glass: rgb(30 30 32 / .46);
+  --soty-rim: inset 0 0 0 .5px rgb(255 255 255 / .14), inset 1px 1px 1px -.5px rgb(255 255 255 / .5), inset -1px -1px 1px -.5px rgb(255 255 255 / .28);
+  --soty-fill: rgb(255 255 255 / .1);
+  --soty-nav: rgb(28 28 30 / .8);
+  --soty-veil: .56;
+}
+html.soty-on.soty-dark {
+  --soty-red: #ff5a6e;
+}
+
+/* ---- Page ---- */
+
+html.soty-on:is(.soty-dark, .soty-light) body {
+  background-color: var(--soty-bg) !important;
+}
+html.soty-on body { font-family: var(--soty-font) !important; }
+html.soty-on body { -webkit-font-smoothing: antialiased; }
+
+/* ---- Every page ----
+   content.js adds these classes after working out what each element is. */
+
+html.soty-measure * { transition: none !important; }
+
+html.soty-site .soty-type { font-family: var(--soty-font) !important; }
+html.soty-site :is(h1, h2, .sectionHeading) { font-weight: 700 !important; letter-spacing: -.015em; }
+
+html.soty-site .soty-base { background-color: transparent !important; }
+html.soty-site .soty-surface { background-color: var(--soty-surface) !important; box-shadow: none !important; }
+html.soty-site .soty-surface .soty-surface { background-color: var(--soty-fill) !important; }
+html.soty-site .soty-surface.soty-dialog { background-color: var(--soty-surface) !important; }
+html.soty-site .soty-frame { background-color: transparent !important; }
+html.soty-site .soty-round { border-radius: 12px !important; }
+html.soty-site .soty-round-small { border-radius: 8px !important; }
+html.soty-site .soty-bar { border-radius: 2px !important; }
+html.soty-site :is(.noCover, .mustHear.image) { border-radius: 8px; }
+html.soty-site .soty-clip { overflow: clip; border-radius: 8px; }
+
+/* The site sets nearly every label in spaced capitals; sentence case is most of the Apple feel. */
+html.soty-site :is(.soty-heading, .soty-caps) { text-transform: none !important; letter-spacing: 0 !important; }
+html.soty-site .soty-heading { font-weight: 700 !important; letter-spacing: -.012em !important; }
+html.soty-site :not(.soty-heading) > .soty-heading:not(.soty-button) { font-size: 16px !important; }
+html.soty-site .sectionHeading > h2 { font-size: inherit !important; }
+html.soty-site .soty-faint:not(.soty-button):not(a[href*="/user/"]) { color: var(--soty-muted) !important; }
+html.soty-site .soty-caps:not(.soty-button) { font-size: 13px !important; }
+html.soty-site .soty-ink { color: var(--soty-text) !important; }
+html.soty-accent .soty-link { color: var(--soty-red) !important; }
+html.soty-accent .soty-quiet { color: var(--soty-muted) !important; }
+/* Links inside small print stay as quiet as the line they are in. */
+html.soty-accent :is(.soty-quiet, .postDate, .featuredArtists) > .soty-link { color: var(--soty-muted) !important; }
+@media (hover: hover) {
+  html.soty-accent :is(.soty-quiet, .postDate, .featuredArtists) > .soty-link:hover { color: var(--soty-red) !important; }
+}
+html.soty-site .soty-lined { border-color: var(--soty-line) !important; }
+html.soty-site .soty-menu:not(.soty-nav) {
+  border-radius: 10px;
+  background-color: var(--soty-raised) !important;
+  box-shadow: 0 0 0 .5px var(--soty-line), 0 8px 28px rgb(0 0 0 / .24) !important;
+}
+
+/* Rows inside menus: an inset, rounded highlight instead of a full-width block. */
+html.soty-site .accountLinks {
+  width: max-content !important;
+  min-width: 184px;
+  padding: 6px !important;
+}
+html.soty-site .accountLinks div { border-radius: 10px; }
+html.soty-site .accountLinks div a { padding: 8px 12px !important; white-space: nowrap; }
+html.soty-site .accountLinks i {
+  display: inline-block;
+  width: 18px !important;
+  margin-right: 8px;
+  text-align: center;
+}
+html.soty-site .accountLinks hr { margin: 6px 12px !important; background-color: var(--soty-line) !important; }
+html.soty-site .dotDropMenu { padding: 5px !important; }
+html.soty-site .menuDrop .soty-menu { min-width: 116px; padding: 5px !important; }
+html.soty-site .menuDrop .soty-menu li { border-radius: 8px !important; background: transparent !important; }
+html.soty-site .menuDrop .soty-menu li a { padding: 6px 10px !important; }
+html.soty-site .ui-autocomplete.soty-menu { padding: 5px !important; }
+html.soty-site .ui-autocomplete.soty-menu li { border-radius: 10px; }
+html.soty-site .ui-autocomplete.soty-menu .year { color: var(--soty-muted) !important; }
+html.soty-site .dotDropMenu .row { border-radius: 10px !important; }
+@media (hover: hover) {
+  html.soty-site :is(.accountLinks div, .dotDropMenu .row, .menuDrop .soty-menu li, .ui-autocomplete.soty-menu li):hover { background-color: var(--soty-fill) !important; }
+}
+
+html.soty-site .soty-button {
+  border-radius: 8px !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  font-weight: 500 !important;
+  text-shadow: none !important;
+}
+html.soty-site .soty-button-plain {
+  border-color: transparent !important;
+  background-color: var(--soty-fill) !important;
+  color: var(--soty-text) !important;
+}
+html.soty-site .soty-button-plain :is(a, span) { color: inherit !important; }
+/* The chosen one of a set is solid, so it reads at a glance. */
+html.soty-site .soty-button-plain:is(.selected, .active, .current, [aria-selected="true"], [aria-current]) {
+  background-color: var(--soty-text) !important;
+  color: var(--soty-bg) !important;
+}
+html.soty-site .soty-button:is(.subSelectBox, .tag, .vibe, .smallButton) { padding-inline: 10px !important; }
+html.soty-site .soty-button:is(.button, .pageSelectSmall) { padding-inline: 12px !important; }
+html.soty-site .filterButtons div.highlight { background-color: var(--soty-fill) !important; }
+
+html.soty-site :is(.highlight.soty-surface, .listItem.selected) { color: var(--soty-text) !important; }
+
+/* Tab strips on profiles and year pages */
+html.soty-site :is(.profileNav div, .yearNavBox) { border-color: transparent !important; }
+html.soty-site .yearNavBox { border-radius: 8px; }
+html.soty-site .profileNav:not(.small) { padding-block: 4px !important; }
+html.soty-site .profileNav div { color: var(--soty-text); font-size: 13px !important; }
+html.soty-site .profileNav div.selected {
+  position: relative;
+  isolation: isolate;
+  background: transparent !important;
+  color: var(--soty-text) !important;
+  font-weight: 600;
+}
+html.soty-site .profileNav div.selected::before {
+  content: "";
+  position: absolute;
+  inset: 3px 4px;
+  z-index: -1;
+  border-radius: 8px;
+  background: var(--soty-fill);
+}
+html.soty-site .profileNav.small div.selected::before { inset-block: 8px; }
+html.soty-site .yearNavBox.selected { background-color: var(--soty-fill) !important; color: var(--soty-text) !important; font-weight: 600; }
+@media (hover: hover) {
+  html.soty-site .soty-button:hover { filter: brightness(1.12); }
+}
+html.soty-site .soty-field {
+  border-color: transparent !important;
+  border-radius: 8px !important;
+  background-color: var(--soty-fill) !important;
+  color: var(--soty-text) !important;
+}
+html.soty-site .soty-pill { border-radius: 999px !important; }
+html.soty-site select.soty-field option { background: var(--soty-raised); color: var(--soty-text); }
+
+html.soty-site :is(.soty-cover, .soty-cover-small) { box-shadow: 0 0 0 .5px var(--soty-line), 0 2px 8px rgb(0 0 0 / .14); }
+html.soty-site :is(.soty-cover, .soty-photo) { border-radius: 8px !important; }
+html.soty-site .soty-cover-small { border-radius: 4px !important; }
+/* Small artwork fills its square instead of floating in the middle of it. */
+html.soty-site .soty-cover { object-fit: cover !important; }
+html.soty-site .soty-avatar { border-radius: 50%; }
+@media (hover: hover) {
+  html.soty-site a:hover > :is(.soty-cover, .soty-cover-small) { filter: brightness(.82); }
+}
+
+/* Ranked lists */
+html.soty-site .albumListRow { border-color: var(--soty-line) !important; }
+html.soty-site :is(.albumListRank, .albumListRank *) { font-variant-numeric: tabular-nums; }
+html.soty-site .albumListTitle { font-weight: 600; letter-spacing: -.01em; }
+html.soty-site .albumListTitle:not(:hover) :is(a, .albumListArtist) { color: var(--soty-text) !important; }
+html.soty-site .albumListRank { color: var(--soty-muted) !important; font-weight: 400; }
+html.soty-site :is(.albumListDate, .albumListGenre) { color: var(--soty-muted) !important; }
+
+/* ---- Album header ---- */
+
+/* Keeps the backdrop above whatever colour the site, or another extension, gives <html>. */
+html.soty-backdrop body { isolation: isolate; }
+#soty-backdrop {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: -1;
+  height: 720px;
+  overflow: hidden;
+  pointer-events: none;
+}
+#soty-backdrop > div {
+  position: absolute;
+  inset: -80px;
+  background: center / cover no-repeat;
+  filter: blur(56px) saturate(1.8);
+}
+/* Caps only the brightest tones, so a white cover doesn't wash out white text. */
+html.soty-dark #soty-backdrop > div { background-color: #a8a8a8; background-blend-mode: darken; }
+html.soty-dark.soty-backdrop #soty-backdrop ~ * .mustHearButton span { background: rgb(20 20 21 / .62); }
+html.soty-dark.soty-backdrop #soty-backdrop ~ * .soty-pill { background-color: rgb(20 20 21 / .45) !important; }
+html.soty-dark.soty-backdrop #soty-backdrop ~ * .soty-pill::placeholder { color: rgb(255 255 255 / .6); }
+#soty-backdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(transparent 45%, var(--soty-bg)),
+    color-mix(in srgb, var(--soty-bg) calc(var(--soty-veil) * 100%), transparent);
+}
+/* Grey text needs to hold up over bright artwork. */
+html.soty-dark.soty-backdrop #soty-backdrop ~ * :is(.selectRow, .albumHeadline, .albumTopBox, .artistTopBox) { --soty-muted: rgb(255 255 255 / .7); }
+html.soty-backdrop .soty-clear { background: transparent !important; }
+
+html.soty-on .albumHeadline .artist,
+html.soty-on .albumHeadline .artist a {
+  color: var(--soty-muted) !important;
+  font-weight: 500;
+}
+html.soty-on .albumHeadline .albumTitle {
+  color: var(--soty-text) !important;
+  font-weight: 700;
+  letter-spacing: -.02em;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+
+html.soty-on .albumTopBox.cover img.soty-cover,
+html.soty-on .albumTopBox.cover img {
+  border-radius: 10px !important;
+  box-shadow: 0 0 0 .5px var(--soty-line), 0 12px 32px rgb(0 0 0 / .28);
+}
+
+html.soty-on :is(.albumTopBox.info, .artistTopBox.info) { border-radius: 12px; }
+html.soty-on :is(.albumTopBox, .artistTopBox) :is(.detailRow span:not(.soty-button, .soty-button *), .text.gray, .gray-font) { color: var(--soty-muted) !important; }
+
+html.soty-site .filterButtons .highlight { border-radius: 8px; }
+html.soty-site .moreButton {
+  border-color: transparent !important;
+  border-radius: 999px;
+  background-color: var(--soty-fill) !important;
+  color: var(--soty-text) !important;
+}
+@media (hover: hover) {
+  html.soty-site .moreButton:hover { filter: brightness(1.12); }
+}
+
+/* Tabs above an album */
+html.soty-site .selectBox { color: var(--soty-muted) !important; font-weight: 500 !important; }
+html.soty-site .selectBox a { color: inherit !important; }
+html.soty-site .selectBox.selected { border-color: var(--soty-red) !important; color: var(--soty-text) !important; font-weight: 600 !important; }
+
+/* ---- Score panel ---- */
+
+/* The site already sets the number, bar and text side by side; only the finish changes. */
+html.soty-on :is(.albumCriticScoreBox, .albumUserScoreBox, .artistCriticScoreBox, .artistUserScoreBox) { background: var(--soty-panel) !important; }
+html.soty-on :is(.albumCriticScore, .albumUserScore, .artistCriticScore, .artistUserScore),
+html.soty-on :is(.albumCriticScore, .albumUserScore, .artistCriticScore, .artistUserScore) a {
+  color: var(--soty-text) !important;
+  font-weight: 700 !important;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.03em;
+}
+/* While DontInfluenceMe is hiding scores the cell keeps its stock width, so spacing can't
+   give away how long the number is. */
+html.soty-decimals:not(.dim-ready:not(.dim-disabled)) .soty-score-cell {
+  width: fit-content !important;
+  min-width: 74px;
+}
+/* One width for both rows, so the text beside 94.86 and 94.5 starts at the same place. */
+html.soty-decimals:not(.dim-ready:not(.dim-disabled)) .albumTopBox:has(.soty-precise) .soty-score-cell { min-width: 108px; }
+html.soty-decimals .soty-score-cell .ratingBar { width: 100% !important; }
+/* Room for the decimals without pushing the text beside them off. */
+html.soty-decimals .albumTopBox :is(.albumCriticScore, .albumUserScore) { font-size: 40px; line-height: 65px; }
+
+/* The outline is on the inner span; its colour says whether critics, users or both picked it. */
+html.soty-on .mustHearButton { text-transform: none !important; }
+html.soty-on .mustHearButton span {
+  padding-inline: 12px !important;
+  border-radius: 999px !important;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+/* The same capsule, keeping its pink. */
+html.soty-site .popularButton span {
+  padding: 5px 12px !important;
+  border: 1px solid #f39;
+  border-radius: 999px;
+  background: transparent !important;
+  color: #f39 !important;
+}
+html.soty-light .popularButton span { border-color: #c4006c; color: #c4006c !important; }
+
+/* ---- Narrow windows ---- */
+
+/* The open menu covers the page, so nothing should show through its header. */
+html.soty-site .header.navOpen,
+html.soty-site body:has(> .header.navOpen) > .nav { background: var(--soty-bg) !important; }
+html.soty-site body:has(> .header.navOpen) > .nav a { color: var(--soty-text) !important; letter-spacing: normal; }
+/* Critics or users: one pill with the chosen half filled. */
+html.soty-site .mobileSubSelect { padding: 2px; border-radius: 10px; background: var(--soty-fill); }
+html.soty-site .mobileSubSelect > div { border-color: transparent !important; border-radius: 8px !important; }
+html.soty-site .mobileSubSelect > div:not(.selected) { background: transparent !important; }
+html.soty-site .mobileSubSelect > .selected { background: var(--soty-fill) !important; color: var(--soty-text) !important; font-weight: 600; }
+
+/* ---- Track list ---- */
+
+html.soty-tracks .trackListTable { border-collapse: collapse; }
+html.soty-tracks .trackListTable tr { background: none !important; }
+html.soty-tracks .trackListTable td {
+  padding-block: 7px !important;
+  border: 0 !important;
+  border-bottom: 1px solid var(--soty-line) !important;
+  background: none !important;
+  vertical-align: middle;
+}
+html.soty-tracks .trackListTable tr:last-child td { border-bottom: 0 !important; }
+@media (hover: hover) {
+  html.soty-tracks .trackListTable tr:hover td { background: var(--soty-hover) !important; }
+}
+html.soty-tracks .trackListTable .trackNumber {
+  color: var(--soty-muted) !important;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+html.soty-tracks .trackListTable .trackTitle > a {
+  color: var(--soty-text) !important;
+  font-weight: 500;
+}
+html.soty-tracks .trackListTable :is(.length, .featuredArtists) {
+  color: var(--soty-muted) !important;
+  font-variant-numeric: tabular-nums;
+}
+html.soty-tracks .trackListTable .trackRating {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---- Reviews ---- */
+
+html.soty-on .albumReviewRow { border-color: var(--soty-line) !important; }
+html.soty-on .albumReviewText { line-height: 1.55 !important; }
+html.soty-on .albumReviewRating {
+  font-weight: 700 !important;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---- Album grids ---- */
+
+html.soty-on .albumBlock .image img {
+  border-radius: 8px;
+  box-shadow: 0 0 0 .5px var(--soty-line), 0 2px 8px rgb(0 0 0 / .14);
+  transition: filter .15s;
+}
+@media (hover: hover) {
+  html.soty-on .albumBlock .image:hover img { filter: brightness(.82); }
+}
+html.soty-on .albumBlock .artistTitle { color: var(--soty-muted) !important; }
+html.soty-on .albumBlock .albumTitle { color: var(--soty-text) !important; font-weight: 600 !important; }
+html.soty-on .ratingBlock .rating { font-weight: 600; font-variant-numeric: tabular-nums; }
+html.soty-on .ratingBlock .ratingBar,
+html.soty-on .ratingBlock .ratingBar > * { border-radius: 2px; }
+
+/* ---- Navigation and controls ---- */
+
+html.soty-on:is(.soty-dark, .soty-light) .soty-nav {
+  position: relative;
+  z-index: 0;
+  border-color: transparent !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+/* The bar is dark with white links on the light theme too; ours is light there. */
+html.soty-on.soty-light .soty-nav a { color: var(--soty-text) !important; }
+/* On a pseudo-element: a filter on the bar itself would trap its fixed menus. */
+html.soty-on .soty-nav::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--soty-surface);
+}
+/* Links and the profile tile inside the bar let the bar's own surface show. */
+html.soty-on .soty-nav :is(.soty-button, .soty-surface) {
+  border-color: transparent !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+html.soty-on :is(input:is([type="text"], [type="search"], [type="email"], [type="password"], [type="number"]), select, textarea) {
+  border-radius: 8px;
+}
+html.soty-accent :is(input, textarea, progress) { accent-color: var(--soty-red); caret-color: var(--soty-red); }
+html.soty-accent :is(a, button, input, select, textarea):focus-visible {
+  outline: 2px solid var(--soty-red);
+  outline-offset: 2px;
+}
+/* The header clips whatever sticks out of it. */
+html.soty-accent :is(input, select, textarea):focus-visible { outline-offset: -2px; }
+@media (hover: hover) {
+  html.soty-accent :is(.albumHeadline .artist, .trackListTable .trackTitle, .albumReviewRow, .detailRow, .artistTitle, .albumTitle, .albumListTitle) a:hover {
+    color: var(--soty-red) !important;
+  }
+}
+
+/* ---- Liquid glass ----
+   For the layer that floats above content: bar, menus, controls, and the score panel on its
+   artwork. Album grids, rows and text panels stay plain. --soty-lens comes from content.js. */
+
+html.soty-glass .soty-nav::before {
+  inset: 0 max(8px, calc(50% - var(--soty-half, 50vw)));
+  border-radius: 24px;
+  background: var(--soty-glass);
+  box-shadow: var(--soty-rim), 0 6px 20px rgb(0 0 0 / .16);
+  backdrop-filter: blur(5px) var(--soty-lens, blur(0)) saturate(1.7);
+}
+@media (min-width: 900px) {
+  html.soty-glass .soty-nav-host {
+    position: sticky !important;
+    top: var(--soty-stick) !important;
+    z-index: 90;
+    background: transparent !important;
+  }
+}
+/* The bar floats over the page, so the empty parts of its row must not swallow clicks. */
+html.soty-glass .soty-nav-host { pointer-events: none; }
+html.soty-glass .soty-nav-host :is(a, button, input, select, label, [onclick], .soty-menu, .soty-surface, svg, i) { pointer-events: auto; }
+html.soty-glass .soty-menu:not(.soty-nav) {
+  border-color: transparent !important;
+  border-radius: 16px;
+  /* Frostier than the bar: menus open over busy parts of the page and hold more text. */
+  background-color: color-mix(in srgb, var(--soty-raised) 66%, transparent) !important;
+  box-shadow: var(--soty-rim), 0 10px 32px rgb(0 0 0 / .26) !important;
+  backdrop-filter: blur(12px) var(--soty-lens, blur(0)) saturate(1.7);
+}
+html.soty-glass .soty-button { border-radius: 999px !important; box-shadow: var(--soty-rim) !important; }
+html.soty-glass.soty-light .soty-button { box-shadow: 0 0 0 .5px rgb(0 0 0 / .12), 0 1px 3px rgb(0 0 0 / .08) !important; }
+html.soty-glass .soty-nav .soty-field { border-radius: 999px !important; }
+@media (prefers-reduced-motion: no-preference) {
+  html.soty-glass .soty-button { transition: scale .18s ease-out; }
+  html.soty-glass .soty-button:active { scale: .96; }
+}
+
+/* Not tied to prefers-reduced-transparency: Windows sets it whenever its own transparency
+   effects are off, and the glass and the artwork each have a switch in the popup. */
+@media (prefers-contrast: more) {
+  html.soty-on { --soty-glass: var(--soty-raised) !important; }
+  html.soty-on { --soty-nav: var(--soty-bg); --soty-panel: var(--soty-bg); }
+  #soty-backdrop { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html.soty-on .albumBlock .image img { transition: none; }
+}

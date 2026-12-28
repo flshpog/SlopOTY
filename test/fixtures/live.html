@@ -1,0 +1,48 @@
+<!doctype html><!-- Class names and structure as on the live site, with made-up content. --><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>fixture</title><style>
+*{box-sizing:border-box}body{margin:0;background:#fff;color:#000;font:13px/18px "Open Sans",sans-serif;--b:#fff;--p:#eee;--l:#ccd4d8;--link:#36c}body.dark{background:#202225;color:#dcddde;--b:#202225;--p:#2f3136;--l:#38444d;--link:#56bdf2}
+a{color:inherit;text-decoration:none}button{border:0;padding:0;background:none;display:block}
+.header{background:var(--b);height:44px;overflow:hidden}.search input{border:0;background:var(--p);height:42px;width:315px;border-radius:21px}
+#searchSuggestions{position:absolute;top:44px;right:0;z-index:99}.ui-autocomplete{position:relative;z-index:1000;margin:0;padding:0;list-style:none;width:315px;background:var(--p);border:1px solid var(--l)}
+.strip{background:#2f3136;height:36px;text-align:center;font:12px/36px Roboto,sans-serif}.strip a{display:inline-block;padding:0 20px;color:#fff}
+#centerContent{max-width:1200px;margin:auto;padding:30px 20px}
+.albumTopBox.cover{width:300px;float:left;margin:0 30px 30px 0}.albumTopBox.cover img{width:300px;height:300px;display:inline-block}
+.scoreBox{height:100px}.albumCriticScore,.albumUserScore{width:74px;float:left;font-size:32px}.scoreBox .ratingBar{height:4px;clear:none}.scoreBox .text{float:left;margin-left:10px}
+@media(max-width:900px){.albumTopBox.cover{float:none;margin:0}}
+.clear{clear:both}.sectionHeading{font-weight:700;letter-spacing:1px;text-transform:uppercase;border-bottom:1px solid var(--l)}
+.selectRow{border-bottom:1px solid var(--l)}.selectBox{display:inline-block;padding:5px;color:#8a8d92}.selectBox a{color:#dcddde}
+.albumListRow{height:230px;border-bottom:1px solid var(--l)}.albumListCover,.albumListCover a{display:block;position:relative;width:200px;height:200px}.albumListCover img{display:block;width:200px;height:200px}.albumListCover.mustHear::before{content:"";position:absolute;z-index:1;right:0;border:solid transparent;border-width:0 40px 40px 20px;border-right-color:#b13fc0}
+.listsBadge{position:absolute;z-index:3;left:4px;bottom:4px;height:20px;width:40px;background:rgba(32,34,37,.8);color:#fff}
+.albumListScoreContainer{display:inline-block;width:115px;height:39px;background:var(--p)}
+.newsBlock{clear:both;height:90px}.newsBlock img{width:125px;height:71px;float:left}.postDate{color:#808080;font-size:11px}.postDate a{color:var(--link)}
+.albumReviewRow img{width:75px;height:75px;border-radius:0!important}
+.userReviewScoreBox{width:111px;height:89px;background:var(--p)}.userReviewScoreBox .ratingBar{height:4px;width:91px;background:#777}.green{height:4px;background:#85ce73}
+.artistCriticScoreBox,.artistUserScoreBox{height:80px;background:var(--p)}.artistCriticScore,.artistUserScore{width:74px;font-size:32px}.artistCriticScoreBox .ratingBar,.artistUserScoreBox .ratingBar{height:4px;width:74px;background:#777}
+.menuDrop{list-style:none}.menuDrop li ul{display:none;position:absolute;z-index:9;background:var(--p);border:1px solid var(--l)}
+.accentButton{display:inline-block;padding:6px 18px;background:#5b5bd6;color:#fff}.moreButton{display:block;width:298px;border:1px solid var(--l);text-align:center}
+.popularButton span{padding:8px;background:#f39}.listItem{padding:8px;color:#9aa0f0}.listItem.selected{background:var(--p)}
+.overlay{display:none;position:fixed;inset:0;width:100%;height:100%;z-index:999;background:rgba(0,0,0,.6)}.overlay.show{display:block}.overlay .content{position:relative;width:800px;height:500px;margin:100px auto;background:var(--p);border-radius:12px}.overlay .find{background:var(--b);height:40px;width:300px}
+.footer{background:#2f3136;padding:20px}body:not(.dark) .footerColumn strong{color:#484848}.footer a{color:#fff}
+.year{color:#72767d}.albumListCover img{object-fit:scale-down}.mobileSubSelect{display:flex}.mobileSubSelect div{flex:1;height:36px;border:1px solid var(--l);text-align:center}.mobileSubSelect .selected{background:var(--p);color:#72767d}.searchContainer{display:none}.header.navOpen{position:fixed;top:0;width:100%;z-index:1001;background:var(--b)}.navOpen .searchContainer{display:block;position:absolute;z-index:101;top:0;left:200px;height:44px;width:200px;background:var(--b)}
+</style></head><body class="THEME"><div class="header"><div class="searchContainer"><form><input type="text"></form></div><div class="search"><input type="text" placeholder="search"></div><div id="searchSuggestions"><ul class="ui-menu ui-widget ui-widget-content ui-autocomplete ui-front"><li class="ui-menu-item"><a href="#">Suggestion</a><div class="year">1997</div></li></ul></div></div>
+<div class="nav strip"><a href="#">Best Albums</a><a href="#">Discover</a><a href="#">Lists</a><a href="#">Genres</a><a href="#">News</a></div>
+<div id="centerContent">
+<div class="albumTopBox cover"><button class="showImage"><img src="https://cdn.albumoftheyear.org/a.svg"></button></div>
+<div class="albumTopBox"><div class="scoreBox albumCriticScoreBox"><div class="albumCriticScore"><a href="#" title="94.86">95</a></div><div class="text first">Based on 47 reviews</div></div><div class="scoreBox albumUserScoreBox"><div class="albumUserScore"><a href="#" title="94.5">95</a></div><div class="text second">Based on 9 ratings</div></div></div><div class="clear"></div>
+<div class="mobileSubSelect"><div><a href="#">Critics</a></div><div class="selected">Users</div></div>
+<div class="selectRow"><div class="selectBox selected">All</div><div class="selectBox"><a href="#">Albums</a></div></div>
+<div class="sectionHeading"><h2><a href="#">Recent 2026 YEAR END LISTS</a></h2></div><div class="sectionHeading named">R&amp;B by MF DOOM</div>
+<div class="popularButton"><a href="#"><span>Popular This Week</span></a></div>
+<div class="albumListRow"><div class="albumListCover mustHear user"><a href="/album/1.php"><div class="mustHear"><i>*</i></div><img src="https://cdn.albumoftheyear.org/1.svg"></a></div></div>
+<div class="albumListRow"><div class="albumListCover"><a href="/album/4.php"><img src="https://cdn.albumoftheyear.org/4.svg"></a><div class="listsBadge">8</div></div></div>
+<div class="albumListScoreContainer" title="Critic Score 78.2 · 9 Reviews"><i class="fa-solid fa-newspaper"></i><div class="scoreValue">78</div><div class="scoreText">(9)</div><div class="albumReviewRatingBar green"><div class="green" style="width:78%"></div></div></div><div class="albumListScoreContainer" title="User Score 74 · 3,190 Ratings"><i class="fa-solid fa-users"></i><div class="scoreValue">74</div><div class="scoreText">(3.1K)</div></div>
+<div class="newsBlock"><a href="https://example.com/story"><img src="https://cdn.albumoftheyear.org/2.svg"></a><div class="postDate">6h ago by <a class="byline" href="/user/sample/">sample</a> <a class="named" href="/user/other/" style="color: #56bdf2;">other</a></div></div>
+<div class="albumReviewRow"><a href="/user/sample/album/3/"><img src="https://cdn.albumoftheyear.org/3.svg"></a></div>
+<div class="userReviewScoreBox"><div class="albumCriticScore">100</div><div class="clear"></div><div class="ratingBar green"><div class="green" style="width:100%"></div></div></div>
+<div class="artistCriticScoreBox"><div class="artistCriticScore">73</div><div class="ratingBar green"><div class="green" style="width:73%"></div></div></div>
+<div class="artistUserScoreBox"><div class="artistUserScore">80</div><div class="ratingBar green"><div class="green" style="width:80%"></div></div></div>
+<ul class="menuDrop"><li>Decade<ul><li><a href="#">2010s</a></li></ul></li></ul>
+<div class="accentButton">Post</div><a class="moreButton" href="#">View More</a><div class="listItem selected">User Score</div>
+</div>
+<div class="footer"><div class="footerContent"><div class="footerColumn"><div><strong>SITE DETAILS</strong></div><div><a href="#">Highest Rated</a></div></div></div><div class="overlay"><div class="content"><div class="heading">Select Genre</div><div class="find">Search</div></div></div></div>
+
+</body></html>
