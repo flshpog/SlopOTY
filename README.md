@@ -20,13 +20,4 @@ it works alongside [DontInfluenceMe](https://github.com/flshpog/DontInfluenceMe)
 2. open `chrome://extensions` and turn on **developer mode**.
 3. click **load unpacked** and select the repo folder.
 
-## test
-
-needs playwright and a copy of DontInfluenceMe. this uses a stand-in page, not the live site.
-
-```bash
-node test/run.js ../DontInfluenceMe screenshots
-node test/run.js ../DontInfluenceMe screenshots "live markup"   # one section
-```
-
 the bundled font is [inter](https://rsms.me/inter/), under the SIL open font license (`fonts/LICENSE`).
